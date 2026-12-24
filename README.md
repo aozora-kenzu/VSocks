@@ -34,7 +34,7 @@
 
 ## Overview
 
-**VSocks** is a classic-style, 100% portable Windows desktop proxy manager and checker built with **C# / .NET 10** and **Avalonia UI 12**. Fetch live HTTP and SOCKS5 proxy lists from the AKZ Team Proxy API, re-verify them in parallel, and apply the fastest proxy as the Windows system proxy with a single clickâ€”complete with an automatic in-process local HTTP-to-SOCKS5 bridge (`127.0.0.1`) so SOCKS5 and authenticated proxies work seamlessly in Edge, Chrome, and WinINet apps.
+**VSocks** is a classic-style, 100% portable Windows desktop proxy manager and checker built with **C# / .NET 10** and **Avalonia UI 12**. Fetch live HTTP and SOCKS5 proxy lists from the AKZ Team Proxy API, re-verify them in parallel, and apply the fastest proxy as the Windows system proxy with a single click&mdash;complete with an automatic in-process local HTTP-to-SOCKS5 bridge (`127.0.0.1`) so SOCKS5 and authenticated proxies work seamlessly in Edge, Chrome, and WinINet apps.
 
 > **Safety note:** free public proxies are untrusted. Their operators can observe
 > traffic passing through them. Never use them for logins, API keys, or private data.
@@ -47,12 +47,12 @@
 
 ## Highlights
 
-- **Unified Proxy Feed** â€” Fetch pre-checked HTTP/SOCKS5 lists from AKZ Team Proxy API (`proxy.akzteam.com`), with instant protocol, country, search, and hide-dead filters.
-- **Parallel Local Checker** â€” Re-verify proxies in parallel (40 concurrent, 10s timeout) with live row & alive count updates, latency, exit IP, country, anonymity classification, and concise error labels with raw error tooltips.
-- **One-Click System Proxy + Local Bridge** â€” Apply or remove the Windows system proxy; SOCKS5 and authenticated manual proxies run through a built-in local HTTP bridge (`127.0.0.1`) for full browser compatibility, and full previous settings (`ProxyEnable`, `ProxyServer`, `ProxyOverride`, `AutoConfigURL`) are restored on exit.
-- **Direct Public IP & Applied Exit IP** â€” Always displays your real direct IP (bypassing the system proxy) alongside the active proxy exit IP via `myip.botsec.dev`.
-- **DPAPI Security & Live Logs** â€” Manual proxy passwords are encrypted with Windows DPAPI (`CurrentUser`) in `data/settings.json` and automatically redacted in the collapsible **Live Logs** drawer (`Ctrl+J`).
-- **Zed-Inspired Portable Desktop Experience** â€” GitHub Dark frameless UI with custom Hugeicons window controls, `Ioskeley Mono` typography, `Force smooth animations` toggle, deterministic single-instance focus activation, and auto/manual **Update & Restart** from GitHub Releases.
+- **Unified Proxy Feed** &mdash; Fetch pre-checked HTTP/SOCKS5 lists from AKZ Team Proxy API (`proxy.akzteam.com`), with instant protocol, country, search, and hide-dead filters.
+- **Parallel Local Checker** &mdash; Re-verify proxies in parallel (40 concurrent, 10s timeout) with live row & alive count updates, latency, exit IP, country, anonymity classification, and concise error labels with raw error tooltips.
+- **One-Click System Proxy + Local Bridge** &mdash; Apply or remove the Windows system proxy; SOCKS5 and authenticated manual proxies run through a built-in local HTTP bridge (`127.0.0.1`) for full browser compatibility, and full previous settings (`ProxyEnable`, `ProxyServer`, `ProxyOverride`, `AutoConfigURL`) are restored on exit.
+- **Direct Public IP & Applied Exit IP** &mdash; Always displays your real direct IP (bypassing the system proxy) alongside the active proxy exit IP via `myip.botsec.dev`.
+- **DPAPI Security & Live Logs** &mdash; Manual proxy passwords are encrypted with Windows DPAPI (`CurrentUser`) in `data/settings.json` and automatically redacted in the collapsible **Live Logs** drawer (`Ctrl+J`).
+- **Zed-Inspired Portable Desktop Experience** &mdash; GitHub Dark frameless UI with custom Hugeicons window controls, `Ioskeley Mono` typography, `Force smooth animations` toggle, deterministic single-instance focus activation, and auto/manual **Update & Restart** from GitHub Releases.
 
 ## Supported Capabilities
 
