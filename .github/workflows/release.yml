@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Extract release notes from CHANGELOG
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          $lines = Get-Content CHANGELOG.md
+          $start = -1
+          for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match "^## \[$([regex]::Escape($version))\]") { $start = $i; break }
+          }
+          if ($start -lt 0) { throw "CHANGELOG section for $version not found" }
+          $section = @()
+          for ($i = $start + 1; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match '^## \[') { break }
+            $section += $lines[$i]
+          }
+          $headline = ($section | Where-Object { $_.Trim() -ne '' } | Select-Object -First 1)
+          if (-not $headline -or $headline.Length -gt 80) { throw "Release headline missing or longer than 80 chars" }
+          $section | Set-Content RELEASE_NOTES.md -Encoding utf8
+      - name: Generate icon
+        shell: powershell
+        run: ./scripts/generate-icon.ps1
+      - name: Build and publish
+        shell: pwsh
+        run: ./scripts/publish.ps1
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          $zip = "dist/VSocks-v$version-win-x64-portable.zip"
+          Compress-Archive -Path dist/win-x64/VSocks.exe -DestinationPath $zip -Force
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path $zip -Leaf)" | Set-Content "$zip.sha256" -Encoding ascii
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "VSocks - ${{ github.ref_name }}"
+          body_path: RELEASE_NOTES.md
+          generate_release_notes: false
+          files: |
+            dist/win-x64/VSocks.exe
+            dist/win-x64/VSocks.exe.sha256
+            dist/VSocks-*-win-x64-portable.zip
+            dist/VSocks-*-win-x64-portable.zip.sha256

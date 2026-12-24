@@ -1,0 +1,485 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctrl="using:VSocks.App.Controls"
+        x:Class="VSocks.App.MainWindow"
+        Title="VSocks"
+        Icon="avares://VSocks/Assets/icon.ico"
+        Width="1180" Height="760" MinWidth="900" MinHeight="560"
+        Background="#0d1117"
+        FontFamily="{DynamicResource AppFont}"
+        WindowDecorations="BorderOnly"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="-1">
+  <Window.Styles>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="#e6edf3" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="#8b949e" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.cell">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+    <Style Selector="TextBlock.latency">
+      <Setter Property="Foreground" Value="#3fb950" />
+    </Style>
+    <Style Selector="TextBlock.error">
+      <Setter Property="Foreground" Value="#f85149" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="#21262d" />
+      <Setter Property="Foreground" Value="#e6edf3" />
+      <Setter Property="BorderBrush" Value="#30363d" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="11,6" />
+      <Setter Property="FontSize" Value="12.5" />
+    </Style>
+    <Style Selector="Window.smooth Button">
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.15" />
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+          <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Window.smooth Border.toast">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#30363d" />
+    </Style>
+    <Style Selector="Button:disabled">
+      <Setter Property="Opacity" Value="0.48" />
+    </Style>
+    <Style Selector="Button:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#161b22" />
+      <Setter Property="BorderBrush" Value="#21262d" />
+      <Setter Property="Foreground" Value="#7d8590" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#1f6feb" />
+      <Setter Property="BorderBrush" Value="#2f81f7" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#2f81f7" />
+    </Style>
+    <Style Selector="Button.danger">
+      <Setter Property="Foreground" Value="#f85149" />
+    </Style>
+    <!-- Tombol About di header agar sejajar vertikal dan tidak terpotong -->
+    <Style Selector="Button.header-btn">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#8b949e" />
+      <Setter Property="BorderBrush" Value="#30363d" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="Height" Value="26" />
+      <Setter Property="Padding" Value="9,0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.header-btn:pointerover">
+      <Setter Property="Foreground" Value="#e6edf3" />
+    </Style>
+    <Style Selector="Button.header-btn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#21262d" />
+      <Setter Property="BorderBrush" Value="#484f58" />
+    </Style>
+    <!-- Tombol kontrol jendela custom (Minimize, Maximize/Restore, Close) bergaya Zed + GitHub Dark -->
+    <Style Selector="Button.win-btn">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#8b949e" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Width" Value="34" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid>
+            <Border x:Name="PART_Bg"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+              <ContentPresenter Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+            </Border>
+            <Border x:Name="PART_Underline"
+                    Height="2"
+                    Margin="7,0,7,1"
+                    VerticalAlignment="Bottom"
+                    CornerRadius="1"
+                    Background="#58a6ff"
+                    Opacity="0"
+                    IsHitTestVisible="False" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Window.smooth Button.win-btn /template/ Border#PART_Underline">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button.win-btn:pointerover">
+      <Setter Property="Background" Value="#21262d" />
+      <Setter Property="Foreground" Value="#e6edf3" />
+    </Style>
+    <Style Selector="Button.win-btn:pointerover /template/ Border#PART_Bg">
+      <Setter Property="Background" Value="#21262d" />
+    </Style>
+    <Style Selector="Button.win-btn:pointerover /template/ Border#PART_Underline">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Button.win-btn:pressed /template/ Border#PART_Bg">
+      <Setter Property="Background" Value="#30363d" />
+    </Style>
+    <Style Selector="Button.win-close:pointerover">
+      <Setter Property="Background" Value="#3a1d21" />
+      <Setter Property="Foreground" Value="#f85149" />
+    </Style>
+    <Style Selector="Button.win-close:pointerover /template/ Border#PART_Bg">
+      <Setter Property="Background" Value="#3a1d21" />
+    </Style>
+    <Style Selector="Button.win-close:pointerover /template/ Border#PART_Underline">
+      <Setter Property="Background" Value="#f85149" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Button.win-close:pressed /template/ Border#PART_Bg">
+      <Setter Property="Background" Value="#54242a" />
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#010409" />
+      <Setter Property="Foreground" Value="#e6edf3" />
+      <Setter Property="BorderBrush" Value="#30363d" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="FontSize" Value="12.5" />
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="#21262d" />
+      <Setter Property="Foreground" Value="#e6edf3" />
+      <Setter Property="BorderBrush" Value="#30363d" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="FontSize" Value="12.5" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="#e6edf3" />
+      <Setter Property="FontSize" Value="12.5" />
+    </Style>
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="#010409" />
+      <Setter Property="BorderBrush" Value="#21262d" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="10,5" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="#1f6feb" />
+    </Style>
+  </Window.Styles>
+
+  <!-- Bingkai luar jendela frameless bergaya Zed + GitHub Dark -->
+  <Border BorderBrush="#30363d" BorderThickness="1" Background="#0d1117">
+  <Grid RowDefinitions="38,Auto,Auto,*,Auto,Auto">
+    <!-- Titlebar custom frameless gaya Zed -->
+    <Border Grid.Row="0" Background="#161b22" BorderBrush="#21262d" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="*,Auto">
+        <!-- Area drag titlebar & identitas aplikasi -->
+        <Border Grid.Column="0" Name="TitleBar" Background="Transparent" Padding="12,0">
+          <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+            <Image Source="avares://VSocks/Assets/appicon.png" Width="18" Height="18" VerticalAlignment="Center" />
+            <TextBlock Text="VSocks" FontWeight="Bold" FontSize="13" VerticalAlignment="Center" />
+            <TextBlock Text="Free HTTP / SOCKS5 proxy manager and checker" Classes="muted"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </Border>
+
+        <!-- Utilitas header & tombol kontrol jendela kustom (Hugeicons) -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" Margin="0,0,6,0" VerticalAlignment="Center">
+          <Button Classes="win-btn" Command="{Binding ToggleLogsCommand}"
+                  ToolTip.Tip="Toggle Live Logs (Ctrl+J)" VerticalAlignment="Center">
+            <ctrl:HugeIcon IconName="sidebar-bottom" Width="14" Height="14"
+                           Foreground="{Binding $parent[Button].Foreground}" />
+          </Button>
+          <Button Classes="header-btn" Name="AboutButton" VerticalAlignment="Center" Margin="4,0,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <ctrl:HugeIcon IconName="info-circle" Width="13" Height="13"
+                             Foreground="{Binding $parent[Button].Foreground}" />
+              <TextBlock Text="About" FontSize="12" VerticalAlignment="Center"
+                         Foreground="{Binding $parent[Button].Foreground}" />
+            </StackPanel>
+          </Button>
+
+          <Border Width="1" Height="16" Background="#30363d" Margin="6,0" VerticalAlignment="Center" />
+
+          <Button Classes="win-btn" Name="MinButton" ToolTip.Tip="Minimize">
+            <ctrl:HugeIcon IconName="minus" Width="13" Height="13"
+                           Foreground="{Binding $parent[Button].Foreground}" />
+          </Button>
+          <Button Classes="win-btn" Name="MaxButton" ToolTip.Tip="Maximize">
+            <Panel>
+              <ctrl:HugeIcon Name="MaximizeIcon" IconName="maximize" Width="12" Height="12"
+                             Foreground="{Binding $parent[Button].Foreground}" />
+              <ctrl:HugeIcon Name="RestoreIcon" IconName="restore" Width="12" Height="12"
+                             IsVisible="False"
+                             Foreground="{Binding $parent[Button].Foreground}" />
+            </Panel>
+          </Button>
+          <Button Classes="win-btn win-close" Name="CloseButton" ToolTip.Tip="Close">
+            <ctrl:HugeIcon IconName="x" Width="13" Height="13"
+                           Foreground="{Binding $parent[Button].Foreground}" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Toolbar responsif (WrapPanel agar tidak terpotong di lebar minimum 900px) -->
+    <Border Grid.Row="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="0,0,0,1" Padding="14,10,14,4">
+      <WrapPanel Orientation="Horizontal">
+        <Button Classes="primary" Content="Fetch proxies" Command="{Binding FetchCommand}"
+                ToolTip.ShowOnDisabled="True" ToolTip.Tip="{Binding FetchDisabledReason}"
+                Margin="0,0,8,6" />
+        <Button Content="Check proxies" Command="{Binding CheckCommand}"
+                ToolTip.ShowOnDisabled="True" ToolTip.Tip="{Binding CheckDisabledReason}"
+                Margin="0,0,8,6" />
+        <Button Content="Cancel" Command="{Binding CancelCommand}"
+                ToolTip.ShowOnDisabled="True" ToolTip.Tip="{Binding CancelDisabledReason}"
+                Margin="0,0,8,6" />
+        <ComboBox Width="96" SelectedItem="{Binding ProtocolFilter}" Margin="0,0,8,6">
+          <ComboBox.Items>
+            <x:String>All</x:String>
+            <x:String>Socks5</x:String>
+            <x:String>Http</x:String>
+          </ComboBox.Items>
+        </ComboBox>
+        <TextBox Width="76" PlaceholderText="Country" Text="{Binding CountryFilter}" Margin="0,0,8,6" />
+        <TextBox Width="210" PlaceholderText="Search host, CC, error..." Text="{Binding Search}" Margin="0,0,10,6" />
+        <CheckBox Content="Hide dead" IsChecked="{Binding HideDead}" VerticalAlignment="Center" Margin="0,0,12,6" />
+        <CheckBox Content="Force smooth animations" IsChecked="{Binding ForceSmoothAnimations}" VerticalAlignment="Center" Margin="0,0,0,6" />
+      </WrapPanel>
+    </Border>
+
+    <!-- Status IP + peringatan -->
+    <Border Grid.Row="2" Padding="14,8" Background="#0d1117">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="2" Margin="0,0,12,0">
+          <TextBlock TextWrapping="Wrap">
+            <Run Text="Direct IP: " Foreground="#8b949e" />
+            <Run Text="{Binding PublicIp}" Foreground="#58a6ff" />
+            <Run Text="   |   " Foreground="#30363d" />
+            <Run Text="{Binding AppliedInfo}" Foreground="#3fb950" />
+          </TextBlock>
+          <TextBlock Classes="muted" TextWrapping="Wrap"
+                     Text="Free public proxies are untrusted. Use them for testing only - never for logins, API keys, or private data." />
+        </StackPanel>
+        <Button Grid.Column="1" Content="Refresh IP" Command="{Binding RefreshIpCommand}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <!-- Daftar proxy (kolom kiri lebar tetap agar sejajar rapi di semua baris) + panel kanan -->
+    <Grid Grid.Row="3" ColumnDefinitions="*,284" Margin="14,0,14,10">
+      <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="24,56,166,34,70,86,88,*" Margin="11,4,22,4">
+          <TextBlock Text="★" Classes="muted" HorizontalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="Proto" Classes="muted" />
+          <TextBlock Grid.Column="2" Text="Address" Classes="muted" />
+          <TextBlock Grid.Column="3" Text="CC" Classes="muted" />
+          <TextBlock Grid.Column="4" Text="Latency" Classes="muted" />
+          <TextBlock Grid.Column="5" Text="Anonymity" Classes="muted" />
+          <TextBlock Grid.Column="6" Text="Source" Classes="muted" />
+          <TextBlock Grid.Column="7" Text="Exit IP / error" Classes="muted" />
+        </Grid>
+        <ListBox Grid.Row="1"
+                 ItemsSource="{Binding VisibleProxies}"
+                 SelectedItem="{Binding Selected}"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid ColumnDefinitions="24,56,166,34,70,86,88,*">
+                <TextBlock Text="{Binding FavoriteIcon}" Foreground="#e3b341"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13" />
+                <TextBlock Grid.Column="1" Classes="cell" Text="{Binding Protocol}" Foreground="#bc8cff" />
+                <TextBlock Grid.Column="2" Classes="cell" Text="{Binding Address}" />
+                <TextBlock Grid.Column="3" Classes="cell" Text="{Binding Country}" />
+                <TextBlock Grid.Column="4" Classes="cell latency" Classes.error="{Binding HasCheckError}"
+                           Text="{Binding LatencyDisplay}" />
+                <TextBlock Grid.Column="5" Classes="cell" Text="{Binding Anonymity}" />
+                <TextBlock Grid.Column="6" Classes="cell muted" Text="{Binding Source}" />
+                <TextBlock Grid.Column="7" Classes="cell muted" Classes.error="{Binding HasCheckError}"
+                           Text="{Binding ExitOrErrorDisplay}"
+                           ToolTip.Tip="{Binding ExitOrErrorTooltip}" />
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Grid>
+
+      <Border Grid.Column="1" Margin="12,0,0,0" Background="#161b22" BorderBrush="#21262d"
+              BorderThickness="1" CornerRadius="8" Padding="14">
+        <ScrollViewer>
+          <StackPanel Spacing="9">
+            <TextBlock Text="Selected proxy" FontWeight="Bold" />
+            <TextBlock Text="{Binding SelectedSummary}" TextWrapping="Wrap" Classes="muted" />
+            <Button Classes="primary" Content="Apply as system proxy" Command="{Binding ApplyCommand}"
+                    ToolTip.ShowOnDisabled="True" ToolTip.Tip="{Binding ApplyDisabledReason}"
+                    HorizontalAlignment="Stretch" />
+            <Button Classes="danger" Content="Remove system proxy" Command="{Binding RemoveProxyCommand}"
+                    HorizontalAlignment="Stretch" />
+            <Button Content="Toggle favorite" Command="{Binding ToggleFavoriteCommand}"
+                    ToolTip.ShowOnDisabled="True" ToolTip.Tip="{Binding ToggleFavoriteDisabledReason}"
+                    HorizontalAlignment="Stretch" />
+            <Button Content="Export alive proxies" Command="{Binding ExportCommand}"
+                    ToolTip.ShowOnDisabled="True" ToolTip.Tip="{Binding ExportDisabledReason}"
+                    HorizontalAlignment="Stretch" />
+
+            <Separator Background="#21262d" Margin="0,2" />
+            <TextBlock Text="Add proxy manually" FontWeight="Bold" />
+            <TextBox PlaceholderText="Host" Text="{Binding ManualHost}" />
+            <Grid ColumnDefinitions="*,104">
+              <TextBox PlaceholderText="Port" Text="{Binding ManualPort}" Margin="0,0,8,0" />
+              <ComboBox Grid.Column="1" SelectedItem="{Binding ManualProtocol}">
+                <ComboBox.Items>
+                  <x:String>Socks5</x:String>
+                  <x:String>Http</x:String>
+                </ComboBox.Items>
+              </ComboBox>
+            </Grid>
+            <TextBox PlaceholderText="Username (optional)" Text="{Binding ManualUsername}" />
+            <TextBox PlaceholderText="Password (optional)" PasswordChar="•" Text="{Binding ManualPassword}" />
+            <Button Content="Add proxy" Command="{Binding AddManualCommand}" HorizontalAlignment="Stretch" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+
+    <!-- Collapsible Live Logs drawer bergaya Zed.dev (redaksi rahasia otomatis) -->
+    <Border Grid.Row="4" Background="#010409" BorderBrush="#21262d" BorderThickness="0,1,0,0"
+            Height="150" IsVisible="{Binding IsLogsVisible}">
+      <Grid RowDefinitions="30,*">
+        <Border Grid.Row="0" Background="#161b22" BorderBrush="#21262d" BorderThickness="0,0,0,1" Padding="14,0,8,0">
+          <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+            <TextBlock Grid.Column="0" Text="Live Logs" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding LogCountInfo}" Classes="muted" FontSize="11"
+                       VerticalAlignment="Center" Margin="10,0,0,0" />
+            <Button Grid.Column="3" Classes="win-btn win-close" Command="{Binding ClearLogsCommand}"
+                    Width="28" Height="24" ToolTip.Tip="Clear logs">
+              <ctrl:HugeIcon IconName="trash" Width="13" Height="13"
+                             Foreground="{Binding $parent[Button].Foreground}" />
+            </Button>
+            <Button Grid.Column="4" Classes="win-btn" Command="{Binding ToggleLogsCommand}"
+                    Width="28" Height="24" ToolTip.Tip="Hide logs (Ctrl+J)">
+              <ctrl:HugeIcon IconName="x" Width="12" Height="12"
+                             Foreground="{Binding $parent[Button].Foreground}" />
+            </Button>
+          </Grid>
+        </Border>
+        <ListBox Grid.Row="1" Name="LiveLogsList" ItemsSource="{Binding Logs}"
+                 BorderThickness="0" CornerRadius="0" Background="#010409" Padding="6,4">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding}" FontSize="11.5" Foreground="#8b949e" TextWrapping="NoWrap" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Grid>
+    </Border>
+
+    <!-- Status bar -->
+    <Border Grid.Row="5" Background="#161b22" BorderBrush="#21262d" BorderThickness="0,1,0,0" Padding="14,7">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Name="BusyDots" Text="● ● ●" Foreground="#58a6ff" Margin="0,0,10,0"
+                   IsVisible="{Binding BusyVisibility}" />
+        <TextBlock Grid.Column="1" Text="{Binding Status}" Classes="muted" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="2" Text="{Binding CountsInfo}" Classes="muted" Margin="12,0,0,0" />
+      </Grid>
+    </Border>
+
+    <!-- Toast in-app -->
+    <Border Grid.Row="3" Classes="toast" Background="#21262d" BorderBrush="#30363d" BorderThickness="1"
+            CornerRadius="8" Padding="14,9" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+            Margin="0,0,0,18" IsVisible="{Binding ToastVisible}">
+      <TextBlock Text="{Binding Toast}" />
+    </Border>
+
+    <!-- About modal (bisa ditutup lewat Close, tombol Escape, atau klik latar) -->
+    <Border Grid.Row="0" Grid.RowSpan="6" Background="#cc010409" Name="AboutOverlay" IsVisible="False">
+      <Border Name="AboutDialogCard" Background="#161b22" BorderBrush="#30363d" BorderThickness="1" CornerRadius="12"
+              Padding="24" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <Border Grid.Column="0" CornerRadius="8" ClipToBounds="True" Width="44" Height="44" VerticalAlignment="Center">
+              <Image Source="avares://VSocks/Assets/appicon.png" Width="44" Height="44" />
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="VSocks" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+                <Border Background="#21262d" BorderBrush="#30363d" BorderThickness="1" CornerRadius="10"
+                        Padding="8,2" VerticalAlignment="Center">
+                  <TextBlock Name="AboutVersionBadge" Text="v1.0.0" Foreground="#58a6ff" FontSize="11.5" />
+                </Border>
+              </StackPanel>
+              <TextBlock Classes="muted" FontSize="11.5" TextWrapping="Wrap"
+                         Text="Portable Windows free HTTP/SOCKS5 proxy manager and checker (.NET 10 + Avalonia 12)" />
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="116,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+            <TextBlock Text="Version" Classes="muted" /><TextBlock Grid.Column="1" Name="AboutVersionText" Text="1.0.0" />
+            <TextBlock Grid.Row="1" Text="Developer" Classes="muted" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Aozora Kenzu" />
+            <TextBlock Grid.Row="2" Text="Organization" Classes="muted" /><TextBlock Grid.Row="2" Grid.Column="1" Text="AKZ Team" />
+            <TextBlock Grid.Row="3" Text="Email" Classes="muted" /><TextBlock Grid.Row="3" Grid.Column="1" Text="aozora@botsec.dev" />
+            <TextBlock Grid.Row="4" Text="Website" Classes="muted" /><TextBlock Grid.Row="4" Grid.Column="1" Text="https://botsec.dev" />
+            <TextBlock Grid.Row="5" Text="Telegram" Classes="muted" /><TextBlock Grid.Row="5" Grid.Column="1" Text="@AozoraKZ" />
+            <TextBlock Grid.Row="6" Text="GitHub" Classes="muted" /><TextBlock Grid.Row="6" Grid.Column="1" Text="github.com/aozora-kenzu" />
+            <TextBlock Grid.Row="7" Text="License" Classes="muted" /><TextBlock Grid.Row="7" Grid.Column="1" Text="MIT License" />
+            <TextBlock Grid.Row="8" Text="Stack" Classes="muted" /><TextBlock Grid.Row="8" Grid.Column="1" Text=".NET 10 + Avalonia 12" />
+            <TextBlock Grid.Row="9" Text="App Folder" Classes="muted" /><TextBlock Grid.Row="9" Grid.Column="1" Text="{Binding AppFolder}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding AppFolder}" />
+            <TextBlock Grid.Row="10" Text="Data Folder" Classes="muted" /><TextBlock Grid.Row="10" Grid.Column="1" Text="{Binding DataFolder}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding DataFolder}" />
+          </Grid>
+          <Border Background="#0d1117" BorderBrush="#21262d" BorderThickness="1" CornerRadius="8" Padding="12,10">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Application Update" FontWeight="Bold" FontSize="12.5" VerticalAlignment="Center" />
+                <CheckBox Grid.Column="1" Content="Auto-check on startup" IsChecked="{Binding AutoCheckUpdates}"
+                          FontSize="11.5" VerticalAlignment="Center" />
+              </Grid>
+              <TextBlock Name="UpdateStatus" Classes="muted" TextWrapping="Wrap"
+                         Text="Check GitHub Releases for newer portable versions." />
+              <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left">
+                <Button Content="Check for updates" Name="UpdateButton" Padding="10,5" FontSize="12" />
+                <Button Classes="primary" Content="Update &amp; Restart" Name="InstallUpdateButton"
+                        IsVisible="False" Padding="10,5" FontSize="12" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+            <Button Grid.Column="0" Content="GitHub Profile" Name="GitHubButton" Margin="0,0,8,0" />
+            <Button Grid.Column="1" Content="Telegram" Name="TelegramButton" />
+            <Button Grid.Column="3" Classes="primary" Content="Close" Name="AboutCloseButton" MinWidth="78" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Border>
+  </Grid>
+  </Border>
+</Window>
