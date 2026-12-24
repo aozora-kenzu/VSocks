@@ -7,9 +7,24 @@
 **Portable Windows free HTTP/SOCKS5 proxy manager and checker**<br/>
 .NET 10 + Avalonia - single-file portable, zero install
 
-[![Version](https://badges.botsec.dev/github/v/release/aozora-kenzu/VSocks?style=flat-square&color=21262d)](https://github.com/aozora-kenzu/VSocks/releases)
-[![Downloads](https://badges.botsec.dev/github/downloads/aozora-kenzu/VSocks/total?style=flat-square&color=21262d)](https://github.com/aozora-kenzu/VSocks/releases)
-[![License](https://badges.botsec.dev/github/license/aozora-kenzu/VSocks?style=flat-square&color=21262d)](LICENSE)
+<p>
+  <a href="https://github.com/aozora-kenzu/VSocks/actions/workflows/ci.yml"><img src="https://badges.botsec.dev/github/actions/workflow/status/aozora-kenzu/VSocks/ci.yml?logo=githubactions&amp;logoColor=white" alt="CI" /></a>
+  <a href="https://github.com/aozora-kenzu/VSocks/actions/workflows/release.yml"><img src="https://badges.botsec.dev/github/actions/workflow/status/aozora-kenzu/VSocks/release.yml?logo=githubactions&amp;label=release&amp;logoColor=white" alt="Release build" /></a>
+  <a href="https://github.com/aozora-kenzu/VSocks/releases"><img src="https://badges.botsec.dev/github/v/release/aozora-kenzu/VSocks?logo=github&amp;logoColor=white" alt="Release" /></a>
+  <a href="https://github.com/aozora-kenzu/VSocks/commits/main"><img src="https://badges.botsec.dev/github/last-commit/aozora-kenzu/VSocks?logo=github&amp;logoColor=white" alt="Last commit" /></a>
+</p>
+<p>
+  <a href="LICENSE"><img src="https://badges.botsec.dev/github/license/aozora-kenzu/VSocks?logo=github&amp;logoColor=white" alt="License" /></a>
+  <a href="https://github.com/aozora-kenzu/VSocks/releases"><img src="https://badges.botsec.dev/github/downloads/aozora-kenzu/VSocks/total?logo=github&amp;logoColor=white" alt="Total downloads" /></a>
+  <img src="https://badges.botsec.dev/badge/Windows-10%2F11-0078D4" alt="Windows 10/11" />
+  <img src="https://badges.botsec.dev/badge/.NET-10-512BD4?logo=dotnet&amp;logoColor=white" alt=".NET 10" />
+  <img src="https://badges.botsec.dev/badge/Avalonia-12.2-3fb950?logo=avaloniaui&amp;logoColor=white" alt="Avalonia 12.2" />
+</p>
+<p>
+  <a href="https://t.me/AozoraKZ"><img src="https://badges.botsec.dev/badge/Telegram-2CA5E0?logo=telegram&amp;logoColor=white" alt="Telegram" /></a>
+  <a href="mailto:aozora@botsec.dev"><img src="https://badges.botsec.dev/badge/Email-D14836?logo=gmail&amp;logoColor=white" alt="Email" /></a>
+  <a href="https://botsec.dev"><img src="https://badges.botsec.dev/badge/Website-58a6ff?logo=googlechrome&amp;logoColor=white" alt="Website" /></a>
+</p>
 
 <br />
 
@@ -19,7 +34,7 @@
 
 ## Overview
 
-**VSocks** is a classic-style, 100% portable Windows desktop proxy manager and checker built with **C# / .NET 10** and **Avalonia UI 12**. Fetch live HTTP and SOCKS5 proxy lists from the AKZ Team Proxy API, re-verify them in parallel, and apply the fastest proxy as the Windows system proxy with a single click—complete with an automatic in-process local HTTP-to-SOCKS5 bridge (`127.0.0.1`) so SOCKS5 and authenticated proxies work seamlessly in Edge, Chrome, and WinINet apps.
+**VSocks** is a classic-style, 100% portable Windows desktop proxy manager and checker built with **C# / .NET 10** and **Avalonia UI 12**. Fetch live HTTP and SOCKS5 proxy lists from the AKZ Team Proxy API, re-verify them in parallel, and apply the fastest proxy as the Windows system proxy with a single clickâ€”complete with an automatic in-process local HTTP-to-SOCKS5 bridge (`127.0.0.1`) so SOCKS5 and authenticated proxies work seamlessly in Edge, Chrome, and WinINet apps.
 
 > **Safety note:** free public proxies are untrusted. Their operators can observe
 > traffic passing through them. Never use them for logins, API keys, or private data.
@@ -32,12 +47,12 @@
 
 ## Highlights
 
-- **Unified Proxy Feed** — Fetch pre-checked HTTP/SOCKS5 lists from AKZ Team Proxy API (`proxy.akzteam.com`), with instant protocol, country, search, and hide-dead filters.
-- **Parallel Local Checker** — Re-verify proxies in parallel (40 concurrent, 10s timeout) with live row & alive count updates, latency, exit IP, country, anonymity classification, and concise error labels with raw error tooltips.
-- **One-Click System Proxy + Local Bridge** — Apply or remove the Windows system proxy; SOCKS5 and authenticated manual proxies run through a built-in local HTTP bridge (`127.0.0.1`) for full browser compatibility, and full previous settings (`ProxyEnable`, `ProxyServer`, `ProxyOverride`, `AutoConfigURL`) are restored on exit.
-- **Direct Public IP & Applied Exit IP** — Always displays your real direct IP (bypassing the system proxy) alongside the active proxy exit IP via `myip.botsec.dev`.
-- **DPAPI Security & Live Logs** — Manual proxy passwords are encrypted with Windows DPAPI (`CurrentUser`) in `data/settings.json` and automatically redacted in the collapsible **Live Logs** drawer (`Ctrl+J`).
-- **Zed-Inspired Portable Desktop Experience** — GitHub Dark frameless UI with custom Hugeicons window controls, `Ioskeley Mono` typography, `Force smooth animations` toggle, deterministic single-instance focus activation, and auto/manual **Update & Restart** from GitHub Releases.
+- **Unified Proxy Feed** â€” Fetch pre-checked HTTP/SOCKS5 lists from AKZ Team Proxy API (`proxy.akzteam.com`), with instant protocol, country, search, and hide-dead filters.
+- **Parallel Local Checker** â€” Re-verify proxies in parallel (40 concurrent, 10s timeout) with live row & alive count updates, latency, exit IP, country, anonymity classification, and concise error labels with raw error tooltips.
+- **One-Click System Proxy + Local Bridge** â€” Apply or remove the Windows system proxy; SOCKS5 and authenticated manual proxies run through a built-in local HTTP bridge (`127.0.0.1`) for full browser compatibility, and full previous settings (`ProxyEnable`, `ProxyServer`, `ProxyOverride`, `AutoConfigURL`) are restored on exit.
+- **Direct Public IP & Applied Exit IP** â€” Always displays your real direct IP (bypassing the system proxy) alongside the active proxy exit IP via `myip.botsec.dev`.
+- **DPAPI Security & Live Logs** â€” Manual proxy passwords are encrypted with Windows DPAPI (`CurrentUser`) in `data/settings.json` and automatically redacted in the collapsible **Live Logs** drawer (`Ctrl+J`).
+- **Zed-Inspired Portable Desktop Experience** â€” GitHub Dark frameless UI with custom Hugeicons window controls, `Ioskeley Mono` typography, `Force smooth animations` toggle, deterministic single-instance focus activation, and auto/manual **Update & Restart** from GitHub Releases.
 
 ## Supported Capabilities
 
