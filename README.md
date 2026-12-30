@@ -104,7 +104,7 @@ docs/screenshots/   Application screenshots for README documentation
 - Developer: Aozora Kenzu
 - Organization: AKZ Team
 - Email: [aozora@botsec.dev](mailto:aozora@botsec.dev)
-- Website: https://botsec.dev
+- Website: https://akzhub.dev
 - Telegram: [@AozoraKZ](https://t.me/AozoraKZ)
 - Repository: https://github.com/aozora-kenzu/VSocks
 
